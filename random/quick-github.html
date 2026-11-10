@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quick GitHub">
+<title>Quick GitHub</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; background: #0d1117; color: #e6edf3;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overscroll-behavior: none; touch-action: manipulation;
+  }
+  body {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    justify-content: center; max-width: 520px; margin: 0 auto;
+  }
+  h1 { font-size: 18px; font-weight: 600; margin: 0 0 6px; text-align: center; color: #8b949e; }
+  a.btn {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 96px; padding: 18px 20px; border-radius: 16px;
+    background: #161b22; border: 1px solid #30363d; color: #e6edf3;
+    text-decoration: none; will-change: transform;
+  }
+  a.btn:active { background: #21262d; transform: scale(0.98); }
+  .ic { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; background: #238636; }
+  .ic.b { background: #1f6feb; }
+  .ic svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round; }
+  .txt { display: flex; flex-direction: column; min-width: 0; }
+  .t { font-size: 17px; font-weight: 600; }
+  .s { font-size: 13px; color: #8b949e; margin-top: 3px; word-break: break-all; }
+  #hint { font-size: 12px; color: #6e7681; text-align: center; margin-top: 8px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>Quick GitHub</h1>
+
+  <a class="btn" id="l1" href="https://github.com/mdabdulbaten744/reel-studio/upload/main/reels" rel="noopener">
+    <span class="ic">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+    </span>
+    <span class="txt">
+      <span class="t">1 · Upload to reels</span>
+      <span class="s">reel-studio / main / reels</span>
+    </span>
+  </a>
+
+  <a class="btn" id="l2" href="https://github.com/mdabdulbaten744/reel-studio/actions/workflows/render-reel.yml" rel="noopener">
+    <span class="ic b">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+    <span class="txt">
+      <span class="t">2 · Run render-reel</span>
+      <span class="s">GitHub Actions workflow</span>
+    </span>
+  </a>
+
+  <div id="hint"></div>
+
+<script>
+(function () {
+  // Inline manifest so the page can be installed as an app (Chrome / Android).
+  // Built at runtime from a blob URL, so the whole app stays in this one file.
+  try {
+    var icon = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+      '<rect width="512" height="512" rx="96" fill="#0d1117"/>' +
+      '<path d="M256 150v200M176 230l80-80 80 80M140 380h232" stroke="#3fb950" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>');
+    var manifest = {
+      name: 'Quick GitHub',
+      short_name: 'Quick GitHub',
+      start_url: location.href.split('#')[0],
+      scope: location.href.split('#')[0],
+      display: 'standalone',
+      background_color: '#0d1117',
+      theme_color: '#0d1117',
+      icons: [
+        { src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        { src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+      ]
+    };
+    var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    var link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) { /* ignore */ }
+
+  // Tell the user honestly how installation works in this context.
+  var hint = document.getElementById('hint');
+  if (location.protocol === 'file:') {
+    hint.textContent = 'Opened from a file, Chrome cannot install this as an app. Host the file on HTTPS (for example GitHub Pages) and open that address to install.';
+  } else if (window.matchMedia('(display-mode: standalone)').matches) {
+    hint.textContent = '';
+  } else {
+    hint.textContent = 'Chrome menu → Install app / Add to Home screen to keep this on your phone.';
+  }
+
+  // Open links immediately in the same tab; no extra handlers, no delay.
+  document.querySelectorAll('a.btn').forEach(function (a) {
+    a.addEventListener('click', function () { /* native navigation, no JS delay */ }, { passive: true });
+  });
+})();
+</script>
+</body>
+</html>
